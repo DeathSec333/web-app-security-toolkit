@@ -1,0 +1,31 @@
+name: Security Check
+on: [push, pull_request]
+
+jobs:
+  security-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install requests
+      - name: Check package versions
+        run: |
+          python3 -c "
+          import requests
+          with open('requirements.txt') as f:
+              for line in f:
+                  if '==' in line:
+                      pkg, ver = line.strip().split('==')
+                      try:
+                          r = requests.get(f'https://pypi.org/pypi/{pkg}/json', timeout=10)
+                          latest = r.json()['info']['version']
+                          if ver != latest:
+                              print(f'⚠️ {pkg}: {ver} -> {latest}')
+                          else:
+                              print(f'✅ {pkg}: {ver}')
+                      except:
+                          print(f'❓ {pkg}: check failed')
+          "

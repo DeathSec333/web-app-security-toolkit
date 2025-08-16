@@ -1,0 +1,30 @@
+stages:
+  - test
+
+security_check:
+  stage: test
+  image: python:3.12
+  script:
+    - pip install requests
+    - python3 -c "
+        import requests
+        with open('requirements.txt') as f:
+            for line in f:
+                if '==' in line:
+                    pkg, ver = line.strip().split('==')
+                    try:
+                        r = requests.get(f'https://pypi.org/pypi/{pkg}/json', timeout=10)
+                        latest = r.json()['info']['version']
+                        if ver != latest:
+                            print(f'⚠️ {pkg}: {ver} -> {latest}')
+                        else:
+                            print(f'✅ {pkg}: {ver}')
+                    except:
+                        print(f'❓ {pkg}: check failed')
+        "
+  only:
+    - merge_requests
+    - main
+
+include:
+  - template: Security/Dependency-Scanning.gitlab-ci.yml

